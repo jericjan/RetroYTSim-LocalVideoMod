@@ -32,12 +32,13 @@ namespace LocalVideoLoader
         {
             Debug.Log("Loading file... <" + filename + ">");
 
+            string encodedFilename = Uri.EscapeDataString(filename);
             string uri = string.Concat(new string[]
             {
                 "file:///",
                 Application.streamingAssetsPath,
                 "/.videos/",
-                filename,
+                encodedFilename,
                 ".mp4"
             });
 
@@ -102,7 +103,7 @@ namespace LocalVideoLoader
 
                     VCRData data = new VCRData();
                     data.index = i;
-                    data.title = Path.GetFileName(file2);
+                    data.title = Path.GetFileNameWithoutExtension(file2);
                     data.description = "lmao2";
                     data.duration = "6:07";
                     data.author = "lmao";
