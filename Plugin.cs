@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace LocalVideoLoader
 {
-    [BepInPlugin("com.modder.localvideoloader", "Local Video Loader", "1.0.0")]
+    [BepInPlugin("com.modder.localvideoloader", "Local Video Loader", "1.0.1")]
     public class Plugin : BaseUnityPlugin
     {
         private void Awake()
