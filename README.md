@@ -24,4 +24,4 @@
    2. **Download the DLL** from Releases and copy it to `YouTubeRetro\BepInEx\plugins\LocalVideoMod.dll`
 6. Paste any MP4 video you want to `YouTubeRetro\ytretro_Data\StreamingAssets\.videos`
 7. Launch game and enjoy!
-   - `q <query>` to search for videos, `r <index>` to select it
+   - `q <query>` to search for videos (`q *` to list all), `r <index>` to select it
