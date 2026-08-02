@@ -33,14 +33,24 @@ namespace LocalVideoLoader
             Debug.Log("Loading file... <" + filename + ">");
 
             string encodedFilename = Uri.EscapeDataString(filename);
-            string uri = string.Concat(new string[]
+            string uri;
+
+            string filePath = Application.streamingAssetsPath + "/.videos/" + filename;
+            if (Path.GetExtension(filePath).Equals(".stream", StringComparison.OrdinalIgnoreCase))
             {
-                "file:///",
-                Application.streamingAssetsPath,
-                "/.videos/",
-                encodedFilename,
-                ".mp4"
-            });
+                uri = File.ReadAllText(filePath).Trim();
+                Debug.Log("Found URI: " + uri);
+            }
+            else
+            {
+                uri = string.Concat(new string[]
+                {
+                    "file:///",
+                    Application.streamingAssetsPath,
+                    "/.videos/",
+                    encodedFilename,
+                });
+            }
 
             var videoField = Traverse.Create(__instance).Field("video").GetValue();
             Traverse.Create(videoField).Method("Setup", uri, 0, 0).GetValue();
@@ -71,8 +81,10 @@ namespace LocalVideoLoader
                 te.AddString("Search: Video directory not found.");
                 yield break;
             }
-
-            string[] files = Directory.GetFiles(path, "*.mp4");
+            List<string> fileList = new List<string>();
+            fileList.AddRange(Directory.GetFiles(path, "*.mp4"));
+            fileList.AddRange(Directory.GetFiles(path, "*.stream"));
+            string[] files = fileList.ToArray();
             List<string> filteredFiles = new List<string>();
 
             foreach (string file in files)
@@ -107,7 +119,7 @@ namespace LocalVideoLoader
                     data.description = "lmao2";
                     data.duration = "6:07";
                     data.author = "lmao";
-                    data.URL = "=" + Path.GetFileNameWithoutExtension(file2);
+                    data.URL = "=" + Path.GetFileName(file2) ;
 
                     searchResults[i] = data;
                     i++;
